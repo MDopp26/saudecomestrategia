@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Comparativo de planos de saúde · Filhos</title>
+<style>
+:root{
+  --bg:#0D1B40; --bg2:#13265a; --card:#16295f; --line:#2a3f7a;
+  --gold:#FFFFFF; --teal:#5ECFB8; --txt:#F4F6FB; --mut:#B8C2DC; --red:#ff8d8d;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:19px;line-height:1.5;padding-top:64px}
+button{font:inherit;color:inherit;cursor:pointer}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:20;background:#0a1633;border-bottom:1px solid var(--line);height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.topbar b{color:#fff;letter-spacing:.3px}
+.topbar a{color:var(--teal);text-decoration:none;font-weight:600}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px 60px}
+.hero{padding:34px 0 10px}
+.hero h1{margin:0 0 8px;font-size:2rem;line-height:1.2}
+.hero p{margin:0;color:var(--mut)}
+.hoje{margin-top:22px;background:var(--bg2);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:12px;padding:16px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hoje label{font-weight:600}
+.hoje input{font:inherit;font-size:1.25rem;font-weight:700;width:190px;padding:8px 12px;border-radius:8px;border:2px solid var(--line);background:#0a1633;color:var(--txt)}
+.hoje small{display:block;color:var(--mut);font-size:.8rem;width:100%}
+.tabs{display:flex;gap:6px;margin:28px 0 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{background:none;border:0;padding:14px 18px;font-size:1.05rem;font-weight:600;color:var(--mut);border-bottom:4px solid transparent;margin-bottom:-1px}
+.tab[aria-selected="true"]{color:var(--txt);border-bottom-color:var(--gold)}
+.tab[disabled]{opacity:.45;cursor:not-allowed}
+.tab:focus-visible,.opt:focus-visible,.seg button:focus-visible,.btn:focus-visible,.hoje input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.panel[hidden]{display:none}
+.step{margin:30px 0 12px;display:flex;align-items:center;gap:12px}
+.step .n{border:2px solid #fff;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;flex:none}.step .n::after{content:'';width:14px;height:14px;border-radius:50%;background:var(--teal)}
+.step h2{margin:0;font-size:1.3rem}
+.hint{color:var(--mut);margin:0 0 14px;font-size:.95rem}
+.seg{display:inline-flex;background:#0a1633;border:2px solid var(--line);border-radius:12px;padding:4px;gap:4px;margin-bottom:16px;flex-wrap:wrap}
+.seg button{background:none;border:0;padding:12px 20px;border-radius:9px;font-weight:700;color:var(--mut)}
+.seg button[aria-pressed="true"]{background:#fff;color:#0D1B40}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.opt{display:block;text-align:left;width:100%;background:var(--card);border:2px solid var(--line);border-left:7px solid var(--teal);border-radius:14px;padding:16px 18px;position:relative;transition:.15s}
+.opt:hover{transform:translateY(-2px);border-color:var(--gold)}
+.opt[aria-pressed="true"]{border-color:#fff;border-left-color:#fff;background:#1b3270;box-shadow:0 0 0 3px rgba(255,255,255,.22)}
+.opt .chk{position:absolute;top:12px;right:14px;width:26px;height:26px;border-radius:50%;border:2px solid var(--mut);display:grid;place-items:center;font-size:.9rem;color:transparent}
+.opt[aria-pressed="true"] .chk{background:#fff;border-color:#fff;color:#0D1B40;font-weight:800}
+.lbl{font-size:.78rem;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);margin:0}
+.nm{font-size:1.2rem;font-weight:700;margin:0 0 6px}
+.pr{font-size:1.7rem;font-weight:800;color:var(--teal);margin:6px 0 2px}
+.pr small{font-size:.85rem;color:var(--mut);font-weight:500}
+.tag{display:inline-block;font-size:.78rem;background:#0a1633;border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin:4px 6px 0 0;color:var(--mut)}
+.rede-btn{margin-top:12px;background:none;border:0;color:var(--gold);font-weight:700;text-decoration:underline;padding:4px 0;font-size:.95rem}
+.faixas{width:100%;border-collapse:collapse;margin-top:10px;font-size:.88rem;color:var(--mut)}
+.faixas td{padding:3px 0;border-bottom:1px solid var(--line)}
+.faixas td:last-child{text-align:right;color:var(--txt);font-weight:600}
+.result{position:sticky;bottom:0;margin-top:34px;background:linear-gradient(180deg,#14306e,#0f2250);border:2px solid var(--gold);border-radius:16px;padding:18px 22px;box-shadow:0 -8px 30px rgba(0,0,0,.35);z-index:5}
+.result h3{margin:0 0 4px;font-size:.95rem;color:var(--mut);font-weight:600}
+.result .tot{font-size:2.3rem;font-weight:800;color:var(--teal);line-height:1.1}
+.result .row{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-end;margin-top:6px}
+.result .eco{font-weight:800;font-size:1.25rem}
+.good{color:var(--teal)} .bad{color:var(--red)}
+.res-sub{color:var(--mut);font-size:.9rem;margin-top:6px}
+.note{background:var(--bg2);border:1px dashed var(--line);border-radius:12px;padding:14px 16px;color:var(--mut);font-size:.92rem;margin:18px 0}
+.note b{color:var(--txt)}
+.soon{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:30px;text-align:center;color:var(--mut)}
+footer{margin-top:50px;padding-top:20px;border-top:1px solid var(--line);color:var(--mut);font-size:.88rem}
+footer b{color:var(--txt)}
+.modal{position:fixed;inset:0;background:rgba(5,10,28,.78);display:none;align-items:center;justify-content:center;z-index:50;padding:18px}
+.modal.on{display:flex}
+.modal .box{background:var(--bg2);border:2px solid var(--gold);border-radius:16px;max-width:560px;width:100%;max-height:85vh;overflow:auto;padding:22px 24px;position:relative}
+.modal h4{margin:0 0 4px;font-size:1.3rem}
+.x{position:absolute;top:10px;right:12px;background:none;border:0;font-size:1.8rem;color:var(--mut);line-height:1}
+
+.modal ul{list-style:none;padding:0;margin:10px 0}
+.modal li{margin:0;padding:9px 0;border-bottom:1px solid var(--line)}
+.modal li b{display:block;font-size:1.05rem}
+.modal li span{display:block;color:var(--mut);font-size:.88rem}
+.modal h5{margin:18px 0 2px;font-size:1rem;color:var(--teal);letter-spacing:.3px}
+.modal details{margin-top:14px}.modal summary{cursor:pointer;font-weight:700;color:#fff;padding:8px 0}
+.modal .leg{color:var(--mut);font-size:.82rem;margin-top:14px}
+.faixas th{font-weight:600;text-align:left;color:var(--mut);padding:3px 0;font-size:.8rem;text-transform:uppercase;letter-spacing:.4px}
+@media(max-width:560px){.result{padding:10px 14px}.result .tot{font-size:1.7rem}.result .eco{font-size:1rem}.res-sub{display:none}body{font-size:18px}.hero h1{font-size:1.6rem}.result .tot{font-size:1.9rem}.tab{padding:12px 12px;font-size:1rem}}
+
+.cmp{margin-top:22px;width:100%;border-collapse:collapse;font-size:.95rem}.cmp th,.cmp td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}.cmp th{color:var(--mut);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.4px}.cmp td:not(:first-child),.cmp th:not(:first-child){text-align:right}.cmp td:last-child{font-weight:700}
+.cop{width:100%;border-collapse:collapse;margin-top:12px;font-size:.95rem}.cop th,.cop td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}.cop th{color:var(--mut);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.4px}.cop td:not(:first-child),.cop th:not(:first-child){text-align:right}.cop small{display:block;color:var(--mut);font-size:.78rem}
+.inp{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0}.inp label{display:block;font-size:.85rem;color:var(--mut)}.inp input{font:inherit;font-weight:700;width:100%;margin-top:4px;padding:8px 10px;border-radius:8px;border:2px solid var(--line);background:#0a1633;color:var(--txt)}.sim td.best{color:var(--teal);font-weight:800}
+</style>
+</head>
+<body>
+
+<div class="topbar"><b>Comparativo de planos de saúde</b><a href="https://wa.me/5561983016973">WhatsApp · Matheus</a></div>
+
+<div class="wrap">
+  <section class="hero">
+    <h1>Plano dos filhos: compare e escolha</h1>
+    <p>Amil PME, apartamento. Escolha a modalidade e o plano; o total e a economia aparecem na hora.</p>
+    <div class="hoje">
+      <label for="hoje">Calculadora de economia · quanto os filhos pagam hoje, por mês:</label>
+      <input id="hoje" inputmode="decimal" placeholder="0,00" aria-describedby="hojeNote">
+      <small id="hojeNote">Digite o valor da mensalidade atual dos dois. Abaixo você vê a economia por mês e por ano em cada plano.</small>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="step"><span class="n"></span><h2>Escolha o plano</h2></div>
+    <p class="hint">Duas pessoas no mesmo contrato: titular da empresa (39 a 43 anos) e dependente (44 a 48 anos).</p>
+    <div class="seg" id="segMod"></div>
+    <div class="grid" id="grid"></div>
+
+    <h3 style="margin:26px 0 0">Economia estimada (só mensalidade)</h3>
+    <table class="cmp" id="cmp"></table>
+
+    <div class="step"><span class="n"></span><h2>Quanto custa cada uso (coparticipação)</h2></div>
+    <p class="hint" id="copHint"></p>
+    <table class="cop" id="cop"></table>
+    <p class="hint" style="margin-top:10px">Não há coparticipação em quimioterapia, radioterapia e diálise ou hemodiálise. Internação psiquiátrica tem 50% de coparticipação a partir do 31º dia, conforme a lei.</p>
+
+    <div class="result" aria-live="polite">
+      <h3>Total dos dois filhos (por mês)</h3>
+      <div class="row">
+        <div><div class="tot" id="tot">–</div></div>
+        <div><div class="eco" id="eco">–</div></div>
+      </div>
+      <div class="res-sub" id="sub"></div>
+    </div>
+    <div class="note"><b>Importante:</b> com coparticipação, a mensalidade é menor, mas é cobrada uma parte a cada uso. Quem usa pouco o plano tende a economizar mais; quem usa muito pode preferir a parcial. <b>Abrangência:</b> o Amil Prata tem abrangência nacional. O Amil Bronze DF atende em Brasília (DF); para uso fora dessa área, confirme com a Amil o que está coberto antes de contratar. A contratação depende da análise de elegibilidade da empresa e de aceitação pela operadora. Confirme a rede e as regras com a operadora antes de contratar.</div>
+  </section>
+
+  <footer>
+    <p><b>Matheus Doro</b> · Corretor de planos de saúde · (61) 98301-6973 · comercial01@opencorretoradeseguros.com</p>
+  </footer>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box"><button class="x" id="mx" aria-label="Fechar">×</button>
+    <h4 id="mTitle"></h4><p class="lbl" id="mSub"></p><div id="mBody"></div></div>
+</div>
+
+<script>
+const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const parseBRL = s => { const n = parseFloat(String(s).replace(/[^\d,]/g,"").replace(",",".")); return isNaN(n)?0:n; };
+const REDE = {"fi:Prata":{"DF":[{"n":"Hospital Santa Lúcia Norte","l":null,"t":"Internação, Maternidade, Pronto-socorro"},{"n":"Hospital Alvorada","l":"Asa Sul","t":"Internação, Pronto-socorro"},{"n":"HOB – Brasília","l":"Asa Sul","t":"Pronto atendimento, Pronto-socorro"},{"n":"PAI","l":"Asa Sul","t":"Pronto atendimento"},{"n":"Hospital Santa Lúcia Taguatinga","l":null,"t":"Pronto atendimento"},{"n":"Hospital Santa Marta Asa Norte","l":null,"t":"Internação, Pronto-socorro¹"},{"n":"Clínica Estância Resiliência - DF","l":"Planaltina","t":"Internação, Pronto atendimento"},{"n":"Hospital Santa Lúcia Gama","l":null,"t":"Internação, Maternidade, Pronto-socorro"},{"n":"Hospital Brasília","l":"Lago Sul","t":"Internação, Pronto-socorro"},{"n":"Hospital Daher Lago Sul","l":null,"t":"Internação, Pronto-socorro"},{"n":"Hospital e Maternidade Brasília","l":"Sudoeste","t":"Internação, Maternidade, Pronto-socorro¹"},{"n":"Hospital Brasília Águas Claras","l":null,"t":"Internação, Pronto-socorro"},{"n":"ISOB","l":"Taguatinga Norte","t":"Internação, Pronto-socorro"},{"n":"Hospital Mantevida Taguatinga","l":null,"t":"Internação"}],"GO":[{"n":"Anima Centro Hospitalar","l":"Anápolis","t":"Internação, Maternidade, Pronto-socorro"},{"n":"Cootrame","l":"Anápolis","t":"Pronto atendimento"},{"n":"Hospital de Olhos Camargo Zambrin","l":"Anápolis","t":"Internação"},{"n":"Hospital Espírita de Psiquiatria","l":"Anápolis","t":"Internação"},{"n":"Hospital Evangélico Goiano","l":"Anápolis","t":"Internação, Pronto-socorro"},{"n":"SOS Criança","l":"Anápolis","t":"Pronto atendimento"},{"n":"Hospital São Silvestre","l":"Aparecida de Goiânia","t":"Internação, Pronto-socorro"},{"n":"Hospital Santa Mônica","l":"Aparecida de Goiânia","t":"Internação, Pronto-socorro"},{"n":"HOA - GO","l":"Aparecida de Goiânia","t":"Internação"},{"n":"Hospital e Maternidade Nossa Senhora Aparecida","l":"Caldas Novas","t":"Internação, Pronto-socorro"},{"n":"Casa de Saúde Nossa Senhora Conceição","l":"Campos Belos","t":"Internação, Pronto-socorro"},{"n":"Hospital São Nicolau","l":"Catalão","t":"Internação, Pronto-socorro"},{"n":"CDC","l":"Ceres","t":"Internação"},{"n":"Hospital São Patrício","l":"Ceres","t":"Internação, Pronto-socorro"},{"n":"Hospital Santa Maria","l":"Cidade Ocidental","t":"Internação, Pronto atendimento, Pronto-socorro"},{"n":"Hospital São Camilo","l":"Formosa","t":"Internação¹, Pronto-socorro¹"},{"n":"Instituto São Vicente de Paulo","l":"Formosa","t":"Internação, Pronto-socorro"},{"n":"Hospital P Tiago Deus - Jataí - GO","l":"Jataí","t":"Internação, Pronto-socorro"},{"n":"Hospital Oftalmológico de Luziânia - GO","l":"Luziânia","t":"Internação, Pronto-socorro"},{"n":"Hospital Sagrado Coração de Jesus","l":"Nerópolis","t":"Internação, Pronto-socorro"},{"n":"CMO","l":"Posse","t":"Internação"},{"n":"Clínica e Maternidade Modelo","l":"Rio Verde","t":"Internação, Maternidade"},{"n":"Hospital Santa Terezinha","l":"Rio Verde","t":"Internação, Pronto-socorro"},{"n":"Hospital São Cottolengo","l":"Trindade","t":"Internação"},{"n":"Hospital e Maternidade de Santa Barbara","l":"Goiânia (Jd Planalto)","t":"Internação, Maternidade, Pronto-socorro"},{"n":"Clínica e Maternidade Ela","l":"Setor Aeroporto","t":"Internação, Maternidade"},{"n":"Hospital de Olhos","l":"Setor Aeroporto","t":"Internação"},{"n":"Hospital São Francisco de Assis","l":"Setor Aeroporto","t":"Internação, Pronto-socorro"},{"n":"Bom Jesus - Goiânia","l":"Setor Bueno","t":"Internação"},{"n":"Hospital Amparo","l":"Setor Bueno","t":"Internação, Pronto-socorro"},{"n":"Hospital Otorrinolaringologia","l":"Setor Central","t":"Internação"},{"n":"São Lucas","l":"Setor Central","t":"Internação, Pronto atendimento, Pronto-socorro"},{"n":"Hospital Santa Helena","l":"Setor Sul","t":"Internação, Pronto-socorro"},{"n":"Amparo Maternidade","l":"St Bueno","t":"Internação, Maternidade"},{"n":"Hospital de Acidentados","l":"St Central","t":"Internação, Pronto-socorro¹"},{"n":"PS Queimaduras","l":"St Oeste","t":"Pronto-socorro"}],"LAB":["Policlin Gabriela (DF)","Base","Exame (DF)","IMEN (GO)","Núcleos","Padrão (GO)","Sabin (DF)","Sabin (GO)","Uniprocto"]},"fi:Bronze DF":{"DF":[{"n":"Hospital Alvorada","l":"Asa Sul","t":"Internação, Pronto-socorro"},{"n":"HOB – Brasília","l":"Asa Sul","t":"Pronto atendimento, Pronto-socorro"},{"n":"Hospital Brasília","l":"Lago Sul","t":"Internação, Pronto-socorro"},{"n":"Hospital e Maternidade Brasília","l":"Sudoeste","t":"Internação, Maternidade, Pronto-socorro¹"},{"n":"Hospital Brasília Águas Claras","l":null,"t":"Internação, Pronto-socorro"}],"GO":[],"LAB":["Exame (DF)"]}};
+const FX=["39 a 43 anos · titular","44 a 48 anos · dependente"];
+const PARCIAL_TXT="Sem coparticipação, exceto terapias";
+const PLANOS=[
+  {id:"prata-t", pid:"prata", mod:"total", op:"Amil", nome:"Prata", fx:[760.83,951.04], rk:"fi:Prata", tags:["Apartamento","Coparticipação total","Abrangência nacional"]},
+  {id:"bronze-t", pid:"bronze", mod:"total", rec:true, op:"Amil", nome:"Bronze DF", fx:[510.61,705.15], rk:"fi:Bronze DF", tags:["Apartamento","Coparticipação total","Abrangência: Brasília (DF)"]},
+  {id:"prata-p", pid:"prata", mod:"parcial", op:"Amil", nome:"Prata", fx:[1014.37,1267.96], rk:"fi:Prata", tags:["Apartamento",PARCIAL_TXT,"Abrangência nacional"]},
+  {id:"bronze-p", pid:"bronze", mod:"parcial", op:"Amil", nome:"Bronze DF", fx:[680.80,940.18], rk:"fi:Bronze DF", tags:["Apartamento",PARCIAL_TXT,"Abrangência: Brasília (DF)"]}
+];
+PLANOS.forEach(p=>p.preco=Math.round((p.fx[0]+p.fx[1])*100)/100);
+const COP_ROWS=["Consulta eletiva","Pronto-socorro","Exames básicos","Exames especiais","Procedimentos básicos","Procedimentos especiais","Terapias (fisio, fono, nutrição, psicoterapia, terapia ocupacional)","Internação"];
+const COP={
+ prata:[[30,30],[40,90],[30,25],[30,110],[30,60],[30,150],[40,60],[null,220]],
+ bronze:[[30,30],[40,80],[30,20],[30,100],[30,35],[30,140],[40,60],[null,180]]
+};
+let mod="total", pid="prata";
+const $ = id => document.getElementById(id);
+function ordered(m){ return PLANOS.filter(p=>p.mod===m).sort((a,b)=>b.preco-a.preco); }
+function selPlano(){ return PLANOS.find(p=>p.pid===pid && p.mod===mod); }
+function faixasHTML(vals){
+  return `<table class="faixas"><tr><th colspan="2">Valor por pessoa</th></tr>${FX.map((f,i)=>`<tr><td>${f}</td><td>${brl(vals[i])}</td></tr>`).join("")}</table>`;
+}
+function li(r){ return `<li><b>${r.n}</b><span>${[r.l,r.t].filter(Boolean).join(" · ")}</span></li>`; }
+function openModal(title, sub, key){
+  const d=REDE[key];
+  $("mTitle").textContent=title; $("mSub").textContent=sub;
+  let h=`<h5>Hospitais e unidades · Distrito Federal (${d.DF.length})</h5><ul>${d.DF.map(li).join("")}</ul>`;
+  if(d.GO.length) h+=`<details><summary>Goiás e entorno (${d.GO.length}) · toque para abrir</summary><ul>${d.GO.map(li).join("")}</ul></details>`;
+  if(d.LAB.length) h+=`<h5>Laboratórios (${d.LAB.length})</h5><ul>${d.LAB.map(n=>`<li><b>${n}</b></li>`).join("")}</ul>`;
+  h+=`<p class="leg">¹ Atendimento com especialidade ou público diferenciado: verifique com a operadora. Confirme sempre a rede e o tipo de atendimento com a operadora antes de contratar.</p>`;
+  $("mBody").innerHTML=h;
+  $("modal").classList.add("on"); $("mx").focus();
+}
+function closeModal(){ $("modal").classList.remove("on"); }
+$("mx").onclick = closeModal;
+$("modal").onclick = e => { if(e.target.id==="modal") closeModal(); };
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeModal(); });
+
+function copCell(c,m,i){
+  if(m==="parcial" && i<6) return "<small>Isento</small>";
+  if(m==="parcial" && i===7) return "<small>Isento</small>";
+  return c[0]?`${c[0]}% <small>teto ${brl(c[1])}</small>`:`<small>até</small>${brl(c[1])}`;
+}
+const sg=(el,items,cur,fn)=>{ el.innerHTML=""; items.forEach(([k,l])=>{ const b=document.createElement("button"); b.type="button"; b.textContent=l; b.setAttribute("aria-pressed",String(k===cur)); b.onclick=()=>fn(k); el.appendChild(b); }); };
+
+function render(){
+  sg($("segMod"),[["total","Coparticipação total"],["parcial","Parcial (sem coparticipação, exceto terapias)"]],mod,k=>{mod=k;render();});
+  $("grid").innerHTML="";
+  ordered(mod).forEach(p=>{
+    const b=document.createElement("button");
+    b.type="button"; b.className="opt"; b.setAttribute("aria-pressed", String(p.pid===pid));
+    b.innerHTML=`<span class="chk">✓</span>
+      <p class="lbl">Operadora: ${p.op}</p><p class="nm">${p.rec?"<span style=\"color:#FFD34D\" aria-label=\"Recomendado\">★</span> ":""}Produto: ${p.nome}</p>
+      <div class="pr">${brl(p.preco)} <small>/ mês, os dois</small></div>
+      ${p.rec?`<span class="tag" style="border-color:#FFD34D;color:#FFD34D">★ Recomendado</span>`:""}${p.tags.map(t=>`<span class="tag">${t}</span>`).join("")}
+      ${faixasHTML(p.fx)}`;
+    const r=document.createElement("span"); r.className="rede-btn"; r.setAttribute("role","button"); r.tabIndex=0; r.textContent="Ver hospitais";
+    const open=e=>{e.stopPropagation();e.preventDefault();openModal(`${p.op} ${p.nome}`,"Todos os hospitais e laboratórios",p.rk);};
+    r.addEventListener("click",open);
+    r.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")open(e);});
+    b.appendChild(r);
+    b.onclick=e=>{ if(e.target.closest(".rede-btn")) return; pid=p.pid; render(); };
+    $("grid").appendChild(b);
+  });
+  const p=selPlano();
+  $("tot").textContent=brl(p.preco);
+  const hoje=parseBRL($("hoje").value);
+  let s;
+  if(!hoje){ $("eco").textContent=""; s="Informe o valor que pagam hoje para ver a diferença."; }
+  else{
+    const d=hoje-p.preco;
+    $("eco").className="eco "+(d>=0?"good":"bad");
+    $("eco").textContent=d>=0?`Economia: ${brl(d)} por mês`:`${brl(-d)} a mais por mês`;
+    s=d>=0?`Em um ano: ${brl(d*12)}. Comparação apenas de mensalidade.`:`Em um ano: ${brl(-d*12)} a mais. Comparação apenas de mensalidade.`;
+  }
+  $("sub").textContent=`${p.op} ${p.nome} (${p.mod==="total"?"coparticipação total":"parcial"}): ${brl(p.fx[0])} + ${brl(p.fx[1])}. `+s;
+
+  const h=hoje, all=[...ordered("parcial"),...ordered("total")];
+  $("cmp").innerHTML=`<tr><th>Plano</th><th>Total / mês</th><th>Economia / mês</th><th>Economia / ano</th></tr>`+all.map(q=>{
+    const d=h-q.preco, c=d>=0?"good":"bad";
+    return `<tr><td>${q.nome}<small style="display:block;color:var(--mut)">${q.mod==="total"?"Copart. total":"Parcial"}</small></td><td>${brl(q.preco)}</td><td>${h?`<span class="${c}">${d>=0?"":"-"}${brl(Math.abs(d))}</span>`:"–"}</td><td>${h?`<span class="${c}">${d>=0?"":"-"}${brl(Math.abs(d*12))}</span>`:"–"}</td></tr>`;}).join("")+(h?"":`<tr><td colspan="4" style="color:var(--mut)">Informe o valor atual no campo do topo para calcular.</td></tr>`);
+
+  $("copHint").textContent = mod==="total"
+    ? "Em cada uso, você paga uma porcentagem do custo do serviço, com um valor máximo (teto) por item. Acima do teto, a Amil assume."
+    : "Na modalidade parcial só há coparticipação em terapias (40% do custo, com teto por sessão). Consultas, exames, pronto-socorro, procedimentos e internação ficam isentos.";
+  const ord=ordered(mod).map(x=>x.pid);
+  $("cop").innerHTML=`<tr><th>Serviço</th>${ord.map(id=>`<th>${id==="prata"?"Prata":"Bronze DF"}</th>`).join("")}</tr>`+COP_ROWS.map((r,i)=>`<tr><td>${r}${i===7?"<small>por internação</small>":i===6?"<small>por sessão</small>":""}</td>${ord.map(id=>`<td>${copCell(COP[id][i],mod,i)}</td>`).join("")}</tr>`).join("");
+
+}
+$("hoje").addEventListener("input", render);
+$("hoje").addEventListener("blur", e=>{ const v=parseBRL(e.target.value); if(v) e.target.value=v.toLocaleString("pt-BR",{minimumFractionDigits:2}); });
+render();
+</script>
+</body>
+</html>
