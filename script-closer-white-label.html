@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Script do closer White Label</title>
+<meta name="claude:search" content="Roteiro comercial navegável para reuniões de parceria white label de uma plataforma de gestão política. O closer percorre as etapas da reunião, de encantamento a negociação, usa conversa no enquadramento de seleção de parceiro, roda um simulador de receita e payback com a carteira do parceiro, consulta objeções e o roteiro slide a slide da apresentação. Visual escuro com destaques em verde-água, como um playbook de vendas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playbook de bolso do closer, direto e firme
+   IDEA: o caderno de reunião que fica aberto ao lado da call
+   PICTURE: o simulador de receita e payback com a carteira do parceiro
+   COLOUR and TYPE: marca EleitorWeb, navy profundo e verde-água; Manrope
+   LAYOUT: uma etapa por vez, navegação em linha no topo, anterior e próxima no fim */
+:root{color-scheme:dark;--bg:#0a1220;--panel:#111b2c;--line:#22304a;--ink:#eef3f8;--mute:#9aa8bb;--ac:#6ef2df;--warn:#ffd166;--bad:#ff8a7a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:10px}
+h3{font-size:19px;font-weight:700;margin:26px 0 10px}
+p{margin:0 0 12px;max-width:70ch}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:28px 0 14px;border-bottom:1px solid var(--line)}
+.brand{font-weight:700;color:var(--mute);font-size:14px}.brand b{color:var(--ink)}.brand i{font-style:normal;color:var(--ac)}
+header h1{font-size:clamp(26px,3.6vw,36px);font-weight:800;margin:8px 0 6px}
+header p{color:var(--mute);margin:0}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav a{flex:none;color:var(--mute);text-decoration:none;font-weight:600;font-size:14px;padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+nav a:hover{color:var(--ink)}
+nav a[aria-current=true]{color:#06231f;background:var(--ac)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+</style>
+<header><div class="wrap">
+<div class="brand"><b>Eleitor<i>Web</i></b> · Parceria White Label · v3</div>
+<h1>Script do closer: reunião de parceria</h1>
+<p>Reunião de 50 min. Encanta, aprova, conhece, mostra rápido, tangibiliza, decide e só então negocia.</p>
+</div></header>
+<nav aria-label="Etapas"><div class="wrap" id="nav"></div></nav>
+
+<style>
+main{padding:28px 0 64px}
+section[data-s]{display:none}section[data-s].on{display:block}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--ac);margin-bottom:8px}
+.lead{color:var(--mute);font-size:17px}
+.say{background:var(--panel);border-left:3px solid var(--ac);border-radius:10px;padding:14px 16px;margin:12px 0;max-width:72ch}
+.say::before{content:"Fala";display:block;font-size:13px;font-weight:700;color:var(--ac);margin-bottom:4px}
+.ask{background:var(--panel);border-radius:10px;padding:12px 16px;margin:8px 0;max-width:72ch}
+.ask small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.note{border:1px solid #4a3f1c;background:#1d1a10;color:#f3e3b0;border-radius:10px;padding:12px 16px;margin:14px 0;max-width:72ch;font-size:15px}
+.note b{color:var(--warn)}
+.no{color:var(--bad);font-weight:700}
+ul.clean,ol.clean{padding-left:20px;margin:8px 0 14px;max-width:70ch}.clean li{margin:5px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h4{margin:0 0 6px;font-size:16px}
+.time{float:right;color:var(--mute);font-size:13px;font-weight:600}
+label.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;max-width:72ch}
+label.chk input{width:22px;height:22px;accent-color:var(--ac);flex:none;margin-top:2px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:36px;flex-wrap:wrap}
+.pager button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 18px;font:600 15px Manrope,sans-serif;min-height:44px;cursor:pointer}
+.pager button.nx{background:var(--ac);color:#06231f;border-color:var(--ac)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:10px 0;max-width:76ch}
+summary{cursor:pointer;padding:14px 16px;font-weight:700;min-height:44px}
+details>div{padding:0 16px 14px}
+table{border-collapse:collapse;width:100%;max-width:640px;margin:10px 0 14px;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-size:13px}
+td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+</style>
+<main><div class="wrap">
+
+<section data-s="preparo">
+<span class="tag">Antes da reunião</span>
+<h2>O mapa da reunião</h2>
+<p class="lead">O roteiro não engessa a conversa. Ele garante que ela termine onde precisa terminar.</p>
+<div class="grid2">
+<div class="card"><span class="time">8 min</span><h4>1. Encantamento</h4>História, cases, tecnologia própria e os sistemas que travaram.</div>
+<div class="card"><span class="time">3 min</span><h4>2. Por que parceria</h4>Responde a dúvida que ele não fala.</div>
+<div class="card"><span class="time">4 min</span><h4>3. Aprovação</h4>Conhecer o parceiro, o momento dele e quem decide.</div>
+<div class="card"><span class="time">8 min</span><h4>4. O negócio dele</h4>Conversa genuína, sem interrogatório.</div>
+<div class="card"><span class="time">7 min</span><h4>5. Demo rápida</h4>Prática, nada técnico.</div>
+<div class="card"><span class="time">8 min</span><h4>6. Tangibilização</h4>Nossos resultados, o que cobramos e a conta conservadora.</div>
+<div class="card"><span class="time">5 min</span><h4>7. Decisão</h4>A visão dele, a nossa visão e o Programa de Aceleração.</div>
+<div class="card"><span class="time">5 min</span><h4>8. Negociação</h4>O que vai embalado, valor na call e fora dela.</div>
+<div class="card"><span class="time">2 min</span><h4>9. Próximos passos</h4>Nada sai da call sem data.</div>
+</div>
+<h3>Checklist</h3>
+<label class="chk"><input type="checkbox" data-k="p1">Li o cadastro: atuação, público, cidade e o que ele escreveu no formulário.</label>
+<label class="chk"><input type="checkbox" data-k="p2">Cases separados para contar na abertura.</label>
+<label class="chk"><input type="checkbox" data-k="p3">Simulador aberto na aba Tangibilização.</label>
+<label class="chk"><input type="checkbox" data-k="p4">Sei os valores vigentes: licença na call, fora da call, conta ativa e carência.</label>
+<label class="chk"><input type="checkbox" data-k="p5">Defini quem conduz e quem opera a tela.</label>
+</section>
+
+<section data-s="encantamento">
+<span class="tag">Etapa 1 · 8 min</span>
+<h2>Encantamento: "esses caras sabem o que fazem".</h2>
+<p class="lead">Uma história, não um currículo. Cada frase é um fato que ele consegue checar.</p>
+<h3>A origem</h3>
+<div class="say">O EleitorWeb nasceu em 2010. O Clayton, que é de tecnologia, foi convidado para desenvolver o sistema da campanha da Marina Silva à presidência. Entraram 3,5 milhões de pessoas na base. Ali ele viu o resultado e começou a levar a tecnologia para outras campanhas. Em 2018, a gente entrou na operação e levou para o Brasil inteiro.</div>
+<h3>Os cases</h3>
+<div class="say">De lá para cá, são 16 anos só no mercado político, do vereador ao governo. A gente atendeu a campanha da senadora Damares Alves, a governadora Celina Leão, o ex-governador Ibaneis Rocha e deputados como o Rafael Prudente, que tem mais de 150 mil pessoas na base. Em 2024, 39 clientes nossos foram eleitos: 38 vereadores e 1 prefeito, em 35 municípios de 15 estados.</div>
+<div class="say">E teve um partido que subiu a base dos pré-candidatos no nosso sistema para decidir onde investir: só liberava verba para quem mostrava condição real de fazer cadeira.</div>
+<h3>Tecnologia própria</h3>
+<div class="say">Todo o nosso time de tecnologia é próprio, não é terceirizado. É isso que dá velocidade e segurança: em 16 anos, a gente não teve nenhum registro de vazamento de dados, e fazemos testes autorizados de hacker ético para achar e corrigir vulnerabilidades.</div>
+<h3>Os sistemas que travaram</h3>
+<div class="say">E a gente viu o outro lado também. Em toda campanha aparecem sistemas criados às pressas, por fornecedor novo ou pelo próprio assessor. Em vez de acelerar, travam no meio da campanha: banco de dados cai, informação some, liderança para de cadastrar. Só nessa última campanha surgiram muitas ferramentas novas, e vários desses clientes vieram parar com a gente depois, pagando mais caro para recuperar o que perderam.</div>
+<div class="note"><b>Fale no passado:</b> "não tivemos registro de vazamento". <span class="no">Nunca</span> "não existe chance de vazamento".<br><b>Marina Silva:</b> só na fala, nunca no slide, por falta de autorização de uso.</div>
+</section>
+
+<section data-s="parceria">
+<span class="tag">Etapa 2 · 3 min</span>
+<h2>Por que a gente abre a tecnologia</h2>
+<p class="lead">Todo lead se pergunta "se é tão bom, por que não vendem direto?". Responda antes que ele pense.</p>
+<div class="say">Você deve estar se perguntando por que a gente abre a nossa tecnologia para outras marcas. Vou ser transparente.</div>
+<div class="say">A gente percebeu que ganha muito mais mercado com parceiros que já têm relacionamento no meio político do que continuando a construir tudo sozinho. Seria possível virar seu concorrente? Seria. Mas desse jeito eu ganho, você ganha e o seu cliente ganha. E você ainda ganha posicionamento: o seu cliente passa a ver a sua consultoria como uma empresa que tem tecnologia.</div>
+<div class="say">Para nós, é receita recorrente sem custo de aquisição. Para você, é tecnologia pronta e validada, sem custo de desenvolvimento.</div>
+</section>
+
+<section data-s="aprovacao">
+<span class="tag">Etapa 3 · 4 min</span>
+<h2>Aprovação: conhecer quem vai estar com a gente.</h2>
+<p class="lead">O enquadramento de seleção é o que permite perguntar sem parecer venda.</p>
+<div class="say">Te apresentei a história da nossa empresa. Hoje a gente tem todo esse lastro e esses cases, e justamente por estar abrindo essa solução para o mercado, é importante conhecer bem os nossos parceiros. A sua marca vai na frente, mas é a nossa tecnologia e a nossa reputação que estão por trás.</div>
+<div class="say">Então eu queria entender, de forma breve, qual é o momento do seu negócio hoje e há quanto tempo você está nesse mercado. Para a gente se conhecer de verdade.</div>
+<h3>Depois que ele contar, pergunte quem decide</h3>
+<div class="ask">E nessa decisão, você toca sozinho ou tem sócio junto com você?<small>Ele já falou do negócio, então a pergunta soa natural. Se tiver outro decisor fora da call, siga normalmente: o sócio presente vira o nosso influenciador, e a reunião termina com data marcada com o outro.</small></div>
+</section>
+
+<section data-s="negocio">
+<span class="tag">Etapa 4 · 8 min</span>
+<h2>O negócio dele: conversa, não interrogatório.</h2>
+<p class="lead">Interesse genuíno. Encaixe as perguntas no que ele vai contando e explique por que está perguntando.</p>
+<h3>O que você precisa sair sabendo</h3>
+<label class="chk"><input type="checkbox" data-k="n1">Quem ele atende: cargos e se é mais mandato ou campanha.</label>
+<label class="chk"><input type="checkbox" data-k="n2">Quantos clientes tem hoje.</label>
+<label class="chk"><input type="checkbox" data-k="n3">Se esses clientes são recorrentes ou por projeto.</label>
+<label class="chk"><input type="checkbox" data-k="n4">Qual serviço entrega e, se possível, o ticket médio.</label>
+<label class="chk"><input type="checkbox" data-k="n5">O que os clientes dele mais pedem.</label>
+<label class="chk"><input type="checkbox" data-k="n6">O que ele busca: o motivo de ter clicado no anúncio e o objetivo dele.</label>
+<label class="chk"><input type="checkbox" data-k="n7">Se ele enxerga demanda de tecnologia na carteira.</label>
+<h3>Como perguntar, no fluxo da conversa</h3>
+<div class="ask">Desses clientes que você atende, quantos já estão em mandato? Geralmente você tem mais força de venda no momento de campanha?<small>Se atende mandato, existe previsibilidade e provavelmente renda recorrente. A próxima pergunta confirma.</small></div>
+<div class="ask">E esses clientes estão ativos com você hoje, é recorrência? Te pergunto para saber se a gente consegue encaixar algo como recorrência no que você já entrega.</div>
+<div class="ask">Nessa fase do seu negócio, o que os seus clientes mais te pedem? Que demandas aparecem sempre?<small>Interesse genuíno: ele fala mais, e o que ele contar vira referência para novas funcionalidades. Anote, mas não estenda o assunto.</small></div>
+<div class="ask">E o que te chamou atenção quando você viu o nosso anúncio? O que você busca, qual é o seu objetivo com isso?</div>
+<h3>Última pergunta, a ponte para a demo</h3>
+<div class="ask">Com base nas suas últimas experiências, os seus clientes procuram essa parte de tecnologia? Você enxerga potencial na sua carteira para trazer isso como um serviço a mais?<small>Fecha o diagnóstico do negócio. A resposta dele é o que você retoma na Decisão.</small></div>
+<div class="note"><b>Para que serve o perfil:</b> encaixar o ticket médio na conta da etapa 6. Não é para adaptar a demo ao público dele. Os módulos, ele mesmo escolhe depois.</div>
+</section>
+
+<section data-s="demo">
+<span class="tag">Etapa 5 · 7 min</span>
+<h2>Demo rápida e prática</h2>
+<p class="lead">O encantamento já foi feito na abertura. Aqui ele só precisa ver que funciona e que é simples.</p>
+<ol class="clean">
+<li>Convite da liderança por WhatsApp e QR code, e o cadastro com LGPD.</li>
+<li>A árvore: segmento, líderes, liderados. Quem traz resultado e quem não traz.</li>
+<li>Solicitações e fiscalização: a demanda com responsável e status.</li>
+<li>Mobilização ao vivo: peça para ele se cadastrar e mostre o nome dele aparecendo na tela.</li>
+<li>Onde entra a marca dele e como ele libera módulos por cliente.</li>
+</ol>
+<div class="say">Tudo que surgir de demanda dos seus clientes chega no nosso time, que é próprio. O que serve para todos os parceiros entra no nosso roadmap. O que for exclusivo de um cliente seu, a gente orça junto com você.</div>
+<div class="note"><b>Não prometa</b> prazo de desenvolvimento nem funcionalidade gratuita.<br><b>Disparo de WhatsApp:</b> só pela API oficial conectada ao sistema.</div>
+</section>
+
+<style>
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;margin-top:14px}
+@media(max-width:760px){.sim{grid-template-columns:1fr}}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.f span{font-size:14px;font-weight:600;color:var(--mute)}
+.f input,.f select{background:#0c1626;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:600 16px Manrope,sans-serif;min-height:44px;width:100%}
+.pre{display:flex;gap:8px;flex-wrap:wrap}
+.pre button{background:#0c1626;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:600 14px Manrope,sans-serif;min-height:44px;cursor:pointer}
+.pre button.on{border-color:var(--ac);color:var(--ac)}
+.out{background:linear-gradient(160deg,#123142,#0f1d33);border:1px solid #2b5a62;border-radius:14px;padding:20px}
+.big{font-size:clamp(34px,6vw,52px);font-weight:800;line-height:1;color:var(--ac);white-space:nowrap}
+.bigl{color:var(--mute);font-size:14px;margin:6px 0 18px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #24435a;font-size:15px}
+.row b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.hook{margin-top:14px;padding:12px 14px;border-radius:10px;background:#0b2a2a;color:var(--ac);font-weight:700}
+.samp{font-size:13px;color:var(--mute);margin-top:10px}
+</style>
+<section data-s="tangibilizacao">
+<span class="tag">Etapa 6 · 8 min</span>
+<h2>Tangibilização: primeiro o terreno, depois a conta dele.</h2>
+<p class="lead">Mostre quanto o mercado já pagou por essa tecnologia. Aí a conta conservadora dele fica pequena perto do que é possível.</p>
+<h3>Preparar o terreno</h3>
+<div class="say">Vou te mostrar um pouco do que a gente já fez com essa tecnologia, para ficar mais tangível para você. Foram mais de R$ 2 milhões em vendas.</div>
+<div class="say">Para você ter referência do que a gente cobra:</div>
+<table class="stack">
+<thead><tr><th>Escopo</th><th>Faixa que já cobramos</th></tr></thead>
+<tbody>
+<tr><td>Vereador</td><td class="r">R$ 2.000 a R$ 3.500</td></tr>
+<tr><td>Vereador de capital</td><td class="r">até R$ 5.000</td></tr>
+<tr><td>Deputado</td><td class="r">R$ 5.000 a R$ 8.000/mês</td></tr>
+<tr><td>Deputado em campanha (2022)</td><td class="r">até R$ 20.000</td></tr>
+<tr><td>Senado e majoritária</td><td class="r">acima de R$ 10.000</td></tr>
+<tr><td>Prefeito</td><td class="r">R$ 20.000 a R$ 30.000</td></tr>
+</tbody></table>
+<div class="say">A gestão de mandato tem um preço. A campanha é mais alta, porque a necessidade é maior, o tempo é menor e o suporte precisa ser mais próximo. E tivemos um caso em que uma consultoria cobrou R$ 300 mil para criar um sistema financeiro de lideranças, e o político pagou.</div>
+<div class="note"><b>Confirmar antes de usar:</b> quais faixas são mensais e quais são por projeto, e a comprovação dos R$ 2 milhões. Consultor checa número.</div>
+<h3>A conta dele</h3>
+<div class="say">Como você me falou que atende mais [perfil], vou fazer uma conta bem conservadora, só para você enxergar o potencial. Seria um prazer te ter como parceiro, mas é importante que você tenha muito claro do seu lado quanto isso pode render.</div>
+<div class="sim">
+<div class="card">
+<label class="f"><span>Clientes na carteira dele</span><input id="cli" type="number" min="0" inputmode="numeric" value="30"></label>
+<div class="f"><span>Quantos aderem</span><div class="pre" id="adp"><button type="button" data-v="10">10%</button><button type="button" data-v="20">20%</button><button type="button" data-v="30">30%</button></div></div>
+<label class="f"><span>Quanto ele cobra por cliente (R$/mês)</span><input id="prc" type="number" min="0" inputmode="numeric" value="2000"></label>
+<label class="f"><span>Plano de conta (nosso valor por conta ativa)</span>
+<select id="rep">
+<option value="49">Vereador até 1.000 cadastros · R$ 49</option>
+<option value="79" selected>Vereador até 5.000 cadastros · R$ 79</option>
+<option value="99">Vereador até 10.000 cadastros · R$ 99</option>
+<option value="129">Vereador até 20.000 cadastros · R$ 129</option>
+<option value="199">Deputado ou prefeito até 10.000 · R$ 199</option>
+<option value="299">Deputado ou prefeito até 30.000 · R$ 299</option>
+<option value="399">Deputado ou prefeito acima de 30.000 · R$ 399</option>
+</select></label>
+<label class="f"><span>Licença (R$)</span><input id="lic" type="number" min="0" inputmode="numeric" value="8500"></label>
+<label class="f"><span>Meses de carência</span><input id="car" type="number" min="0" inputmode="numeric" value="3"></label>
+<label class="f"><span>Mínimo mensal após a carência (R$)</span><input id="min" type="number" min="0" inputmode="numeric" value="400"></label>
+</div>
+<div class="out" aria-live="polite">
+<div class="big" id="oAno">R$ 0</div>
+<div class="bigl">de margem por ano, só com a carteira que ele já tem</div>
+<div class="row"><span>Clientes usando</span><b id="oAt">0</b></div>
+<div class="row"><span>Faturamento mensal da plataforma</span><b id="oFat">R$ 0</b></div>
+<div class="row"><span>Custo mensal com a gente após a carência</span><b id="oRep">R$ 0</b></div>
+<div class="row"><span>Margem dele por mês</span><b id="oMg">R$ 0</b></div>
+<div class="row"><span>Clientes para pagar a licença na carência</span><b id="oPb">0</b></div>
+<div class="hook" id="oHook"></div>
+<div class="samp">Valores iniciais de exemplo. Carência e mínimo mensal em definição pelos sócios. Projeção de faturamento bruto, não promessa de resultado.</div>
+</div>
+</div>
+<div class="note"><b>Depois da conta, silêncio.</b> Deixe ele reagir ao número antes de passar para a decisão.</div>
+</section>
+
+<section data-s="decisao">
+<span class="tag">Etapa 7 · 5 min</span>
+<h2>Decisão: a nossa visão, e o que ele leva junto.</h2>
+<p class="lead">Ele já viu a empresa, o produto e a conta. Não precisa gritar que ele vai ganhar dinheiro. Agora é antecipar o receio e mostrar o apoio.</p>
+<h3>1. A nossa visão</h3>
+<div class="say">Você me falou lá atrás que [resposta dele sobre a demanda de tecnologia na carteira]. A minha visão é essa: você tem estrutura, tem lastro e tem relacionamento com cliente. Quando você não tem esse serviço para entregar, o seu cliente compra de um terceiro, e quem poderia estar vendendo é você, elevando o nível da sua consultoria e o seu faturamento. Eu não vejo por que não seguir nessa parceria.</div>
+<div class="ask">Tem algum ponto que não encaixa em tudo que a gente passou? O que está no seu pensamento?<small>Aqui aparece a objeção real, antes do preço. Trate na aba Objeções.</small></div>
+<h3>2. Programa de Aceleração (antes de qualquer número)</h3>
+<div class="say">E pensando na performance de vocês, porque eu só ganho dinheiro se vocês ganharem: além de todo o sistema, você recebe o Programa de Aceleração do Parceiro.</div>
+<div class="grid2">
+<div class="card"><h4>Kit comercial</h4>Apresentação com a sua marca, roteiro de venda para o cliente final, tabela de revenda sugerida e editável, conta de demonstração e exemplos das campanhas de 2022, 2024 e 2026. Você não gasta tempo montando processo nem embalagem.</div>
+<div class="card"><h4>Suporte próximo por 3 meses</h4>Acompanhamento mais atento nos 3 primeiros meses, com reunião de pipeline a cada 15 dias, para você pegar ritmo. A ideia é que você ganhe autonomia rápido e foque em vender.</div>
+</div>
+<div class="note"><b>Não diga</b> "a maioria dos parceiros abre mão do suporte em um mês e meio". O programa ainda não rodou com ninguém. Quando tivermos parceiros fazendo isso, vira prova.</div>
+<h3>3. Micro confirmações antes do preço</h3>
+<p>"Posso te mostrar o preço?" não serve: todo mundo diz sim por curiosidade. Prepare o terreno com confirmações curtas, cada uma em cima do que ele mesmo disse.</p>
+<div class="ask"><b>1.</b> [Nome], com base em tudo que a gente conversou em relação aos seus clientes e ao seu potencial de ganho, você acredita que, trazendo o nosso sistema como um serviço adicional, vai conseguir realizar o que buscava quando clicou no nosso anúncio: mais recorrência, mais portfólio e mais posicionamento?<small>Sim: siga. Não ou hesitou: quebre a objeção antes de avançar.</small></div>
+<div class="ask"><b>2.</b> Então, acreditando que você vai conseguir entregar mais previsibilidade em todos esses pontos que a gente conversou, tem algum ponto que impede a gente de avançar nessa parceria? Te pergunto isso para a gente ser 100% transparente e alinhar a expectativa.<small>"Nenhum": abra o investimento. Apareceu um ponto: trate, reconfirme e só então abra o valor.</small></div>
+<div class="ask"><b>3.</b> Abertura do investimento (etapa 8).</div>
+<h3>Os 5 pilares (confira antes de abrir o valor)</h3>
+<label class="chk"><input type="checkbox" data-k="d1">Decisor na call, ou o sócio presente comprometido a levar a decisão.</label>
+<label class="chk"><input type="checkbox" data-k="d2">Ele disse que os clientes procuram tecnologia.</label>
+<label class="chk"><input type="checkbox" data-k="d3">Aceitou a conta da simulação, ou corrigiu com os números dele.</label>
+<label class="chk"><input type="checkbox" data-k="d4">O receio dele foi tratado, inclusive o "e se eu não vender".</label>
+<label class="chk"><input type="checkbox" data-k="d5">Respondeu "nada" ao que impediria começar hoje.</label>
+</section>
+
+<section data-s="negociacao">
+<span class="tag">Etapa 8 · 5 min</span>
+<h2>Negociação: tudo que vai embalado, com clareza.</h2>
+<p class="lead">Ele precisa sair entendendo exatamente quanto paga, quando paga e pelo quê.</p>
+<h3>O que vai embalado</h3>
+<ul class="clean">
+<li><b>Licença white label:</b> implantação, sua marca, cores e domínio em até 15 dias, treinamento, Universidade EW e o Programa de Aceleração.</li>
+<li><b>Conta ativa:</b> você paga por cliente que estiver usando, conforme a tabela de cadastros.</li>
+<li><b>Carência:</b> [X] meses sem pagar conta ativa, para você conquistar os primeiros clientes.</li>
+<li><b>Depois da carência:</b> [mínimo mensal, se houver].</li>
+</ul>
+<h3>Valor na call e fora da call</h3>
+<div class="say">Aqui a gente tem dois formatos. Para valorizar quem toma a decisão em chamada, e os parceiros que já tomaram, eu tenho um valor para quem decide aqui e outro para quem sai da call. Seria injusto, com quem decidiu na hora, aplicar o mesmo valor depois que você sair para conversar e analisar.</div>
+<div class="say">A licença é de R$ 8.500. Para quem decide agora, fica em R$ 5.000.</div>
+<div class="note"><b>Regra de ferro:</b> o valor de call só existe na call. Se o lead voltar depois e a gente der o mesmo valor, a regra morre e a credibilidade vai junto. Fora da call, o valor é R$ 8.500, e o que se ajusta é a forma de pagamento.<br><b>Em definição pelos sócios:</b> carência, mínimo mensal e formas de pagamento.</div>
+<h3>Regras</h3>
+<ul class="clean">
+<li>O Programa de Aceleração não sai do pacote para baixar preço. Se ele abrir mão por vontade própria, desconta no máximo R$ 1.000 a R$ 1.500.</li>
+<li>Uma concessão por reunião. Pedido além disso: "preciso levar para os sócios", e a reunião termina com data.</li>
+<li><span class="no">Nunca</span> mostre um valor diferente do que o mesmo lead já ouviu.</li>
+</ul>
+<h3>Fechamento</h3>
+<div class="say">Com a confirmação, a sua marca entra no ar em até 15 dias e você já recebe o kit comercial. Qual forma de pagamento funciona melhor para você?</div>
+</section>
+
+<section data-s="proximos">
+<span class="tag">Etapa 9 · 2 min</span>
+<h2>O que sai da reunião, sempre</h2>
+<ul class="clean">
+<li>Forma de pagamento escolhida e envio do contrato no mesmo dia.</li>
+<li>Material de marca (logo, cores, domínio) com prazo de envio.</li>
+<li>Se não fechou: data e hora do próximo contato, com todos os decisores. Nunca "te chamo".</li>
+</ul>
+</section>
+
+<section data-s="objecoes">
+<span class="tag">Objeções</span>
+<h2>Respostas para o que ele vai dizer</h2>
+<p class="lead">Primeiro entenda com uma pergunta. Depois responda.</p>
+<details><summary>"E se eu pagar e não conseguir vender?"</summary><div>
+<div class="say">É a pergunta certa, e é por isso que o Programa de Aceleração existe. Você não vai vender para desconhecido: vai começar pelos clientes que já confiam em você. Com [N] deles, a licença se paga na carência. E você recebe o kit pronto e o nosso time do lado nos primeiros 3 meses.</div>
+</div></details>
+<details><summary>"Consigo desenvolver isso com IA."</summary><div>
+<div class="say">Consegue fazer a primeira versão, a gente também usa IA. A questão é sustentar: servidor, banco de dados, controle de acesso, backup e suporte quando travar no meio da campanha. Foi exatamente onde os sistemas feitos às pressas se perderam. Você quer montar uma empresa de software ou ganhar dinheiro vendendo tecnologia no mercado político?</div>
+</div></details>
+<details><summary>"E a segurança dos dados?"</summary><div>
+<div class="say">Se um cliente seu tiver dados expostos numa ferramenta que você vendeu, quem perde a reputação é você. Em 16 anos a gente não teve nenhum registro de vazamento, e fazemos testes autorizados de hacker ético. Nenhuma empresa séria promete risco zero. O que a gente entrega é experiência com esse risco.</div>
+</div></details>
+<details><summary>"Preciso falar com meu sócio."</summary><div>
+<div class="ask">O que você acha que ele vai perguntar?<small>Responda agora o que der.</small></div>
+<div class="say">Vamos marcar 20 minutos com ele presente, para eu mostrar a conta com os números de vocês. Fica melhor [dia] às [hora] ou [dia] às [hora]?</div>
+</div></details>
+<details><summary>"Está caro." ou "Dá para melhorar?"</summary><div>
+<div class="ask">Caro comparado a quê?<small>Outro sistema, desenvolver sozinho ou o caixa dele hoje?</small></div>
+<div class="say">Pela sua conta, com [N] clientes a licença se paga. Se o ponto é o caixa agora, a gente ajusta a forma de pagamento. O valor é esse.</div>
+</div></details>
+<details><summary>"Preferia pagar conforme os clientes entram."</summary><div>
+<p>É objeção de caixa, não de preço. Resolva pela forma de pagamento (entrada e parcelas no boleto), nunca com desconto extra.</p>
+</div></details>
+<details><summary>"Vocês vendem direto. Vão concorrer comigo?"</summary><div>
+<div class="say">Cliente que você cadastra é seu. A gente não aborda cliente de parceiro e existe preço mínimo de revenda, para ninguém concorrer com ninguém.</div>
+<div class="note"><b>Em definição pelos sócios:</b> regra de não abordagem e preço mínimo de revenda. Não use esta fala até estar aprovada.</div>
+</div></details>
+<details><summary>"Preciso de disparo pelo WhatsApp."</summary><div>
+<div class="say">Disparo em volume só funciona pela API oficial do WhatsApp, conectada ao sistema. Por fora, a Meta derruba o número, e no meio político isso acontece rápido.</div>
+</div></details>
+<details><summary>"Vou deixar para 2028."</summary><div>
+<div class="say">Em 2028 todo mundo vai estar vendendo. Quem chega com carteira recorrente montada desde agora, com cliente em mandato usando a sua marca, entra na eleição na frente.</div>
+</div></details>
+<h3>Frases de apoio</h3>
+<ul class="clean">
+<li>Você já construiu a ponte. A gente te entrega o carro.</li>
+<li>O mercado político você já conhece. A tecnologia nós já desenvolvemos.</li>
+<li>Sua marca na frente. Nossa estrutura por trás.</li>
+<li>Criar um sistema é diferente de sustentar uma operação tecnológica.</li>
+</ul>
+</section>
+
+<section data-s="terca">
+<span class="tag">Follow-up · terça 15/12</span>
+<h2>Kaká e Pedro (Sentinela)</h2>
+<p class="lead">Eles gostaram do sistema. A trava é caixa antes de ter receita, não preço.</p>
+<h3>O que eles já ouviram</h3>
+<ul class="clean">
+<li>Setup de R$ 12.000, depois R$ 10.350 em 3x ou R$ 8.500 à vista.</li>
+<li>Tabela por conta e 4 meses de carência.</li>
+<li>Kaká: "o valor tá legal", "preferia te pagar quando fosse entrando cliente", prefere boleto ou entrada maior e o resto em 10x.</li>
+<li>Exigência: disparo pela API oficial do WhatsApp.</li>
+</ul>
+<div class="note"><b>Coerência com a regra nova:</b> eles saíram da call, então o valor deles é o de fora da call, R$ 8.500. O que muda é a forma de pagamento e o Programa de Aceleração entrando no pacote. Não ofereça R$ 5.000.</div>
+<h3>Sequência</h3>
+<ol class="clean">
+<li>Retomada: "Vocês conversaram com o amigo da agência sobre o curso?"</li>
+<li>Conta pelo primeiro cliente: quantos alunos o curso deve ter e quantos recebem o sistema.</li>
+<li>Programa de Aceleração como resposta para "e se não vender".</li>
+<li>Pagamento: R$ 8.500 com entrada e boletos, a forma que os sócios aprovarem.</li>
+<li>Plano de implantação: Sentinela no ar, primeiro cliente e data.</li>
+</ol>
+<div class="say">Kaká, na quinta você falou que o ponto era pagar antes de entrar cliente. Trouxe uma forma de pagamento pensada nisso e um apoio comercial para os primeiros meses. Vamos olhar juntos e já definir quando o Sentinela entra no ar?</div>
+<div class="note"><b>Antes de terça:</b> confirmar com o time que a integração com a API oficial do WhatsApp está pronta.</div>
+</section>
+
+<style>
+.sl{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line);max-width:860px}
+.sl .n{font-size:28px;font-weight:800;color:var(--ac);line-height:1}
+.sl h4{margin:0 0 4px;font-size:17px}
+.sl p{margin:0 0 4px;font-size:15px}.sl .m{color:var(--mute)}
+</style>
+<section data-s="slides">
+<span class="tag">Para o Gaúcho</span>
+<h2>Roteiro da apresentação, slide a slide</h2>
+<p class="lead">Manter a identidade atual (navy e verde-água, Manrope). Poucas palavras por tela: quem conta a história é o closer.</p>
+<div id="sls"></div>
+</section>
+
+<div class="pager"><button type="button" id="pv">Anterior</button><button type="button" class="nx" id="nx">Próxima</button></div>
+</div></main>
+
+<script>
+{
+const S=[['preparo','Mapa'],['encantamento','1 Encantamento'],['parceria','2 Por que parceria'],['aprovacao','3 Aprovação'],['negocio','4 O negócio dele'],['demo','5 Demo'],['tangibilizacao','6 Tangibilização'],['decisao','7 Decisão'],['negociacao','8 Negociação'],['proximos','9 Próximos passos'],['objecoes','Objeções'],['terca','Terça'],['slides','Slides']];
+const SL=[
+['Capa','"Seus clientes já precisam de tecnologia. Você pode ser quem entrega." (manter)','Abertura.'],
+['Nossa história','Linha do tempo: 2010 primeira campanha presidencial e 3,5 milhões na base, 2018 expansão nacional, hoje.','Etapa 1. Nome da Marina Silva só na fala.'],
+['Cases','Cases autorizados e o bloco "39 eleitos em 2024: 38 vereadores e 1 prefeito, 35 municípios, 15 estados".','Etapa 1.'],
+['Tecnologia própria','Time próprio, 16 anos sem registro de vazamento, testes de hacker ético.','Etapa 1.'],
+['Os sistemas que travaram','Sistemas criados às pressas travam no meio da campanha: base cai, informação some, liderança para.','Etapa 1.'],
+['Por que parceria','"Ganhamos mais mercado com parceiros que já têm relacionamento." Você ganha, a gente ganha, o seu cliente ganha.','Etapa 2.'],
+['Conheça o parceiro','"Queremos conhecer quem vai estar com a gente." Fundo neutro enquanto ele fala.','Etapas 3 e 4.'],
+['Demonstração','Transição para a tela do sistema.','Etapa 5.'],
+['O que a tecnologia já vendeu','R$ 2 mi em vendas e as faixas de preço que já cobramos por cargo.','Etapa 6. Confirmar comprovação e quais faixas são mensais.'],
+['A conta','Espaço para a simulação ao vivo ou print do simulador.','Etapa 6.'],
+['Programa de Aceleração','Kit comercial e suporte próximo nos 3 primeiros meses. "Eu só ganho quando você ganha."','Etapa 7. Antes de qualquer preço.'],
+['Investimento','Licença com tudo que inclui, tabela por conta ativa, carência e mínimo. O valor de decisão em call é falado, não fica no slide.','Etapa 8.'],
+['Próximos passos','Implantação em até 15 dias, treinamento, Universidade EW, suporte. "Sua marca. Nossa tecnologia."','Etapa 9. (manter)']];
+document.getElementById('sls').innerHTML=SL.map((s,i)=>`<div class="sl"><div class="n">${i+1}</div><div><h4>${s[0]}</h4><p>${s[1]}</p><p class="m">${s[2]}</p></div></div>`).join('');
+
+const nav=document.getElementById('nav');
+nav.innerHTML=S.map(([id,t])=>`<a href="#${id}" data-id="${id}">${t}</a>`).join('');
+const idx=()=>{const h=location.hash.slice(1);const i=S.findIndex(s=>s[0]===h);return i<0?0:i};
+const show=()=>{const i=idx(),id=S[i][0];
+document.querySelectorAll('section[data-s]').forEach(s=>s.classList.toggle('on',s.dataset.s===id));
+nav.querySelectorAll('a').forEach(a=>{const on=a.dataset.id===id;a.setAttribute('aria-current',on);if(on)a.scrollIntoView({block:'nearest',inline:'center'})});
+document.getElementById('pv').style.visibility=i?'visible':'hidden';
+const nx=document.getElementById('nx');nx.style.visibility=i<S.length-1?'visible':'hidden';if(i<S.length-1)nx.textContent='Próxima: '+S[i+1][1]};
+const go=d=>{const i=Math.min(S.length-1,Math.max(0,idx()+d));location.hash=S[i][0];window.scrollTo(0,0)};
+document.getElementById('pv').addEventListener('click',()=>go(-1));
+document.getElementById('nx').addEventListener('click',()=>go(1));
+window.addEventListener('hashchange',show);show();
+
+let st={};try{st=JSON.parse(localStorage.getItem('wl-closer')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('wl-closer',JSON.stringify(st))}catch(e){}};
+document.querySelectorAll('input[data-k]').forEach(c=>{c.checked=!!st[c.dataset.k];c.addEventListener('change',()=>{st[c.dataset.k]=c.checked;save()})});
+
+const brl=n=>'R$ '+Math.round(n).toLocaleString('pt-BR');
+const $=id=>document.getElementById(id);
+let ad=10;
+const v=id=>Math.max(0,+$(id).value||0);
+const calc=()=>{const c=v('cli'),p=v('prc'),r=+$('rep').value,l=v('lic'),cr=v('car'),mn=v('min');
+const at=Math.round(c*ad/100),fat=at*p,cost=Math.max(mn,at*r),mg=fat-cost;
+$('oAt').textContent=at+' de '+c;$('oFat').textContent=brl(fat);$('oRep').textContent=brl(cost);$('oMg').textContent=brl(mg);$('oAno').textContent=brl(mg*12);
+const n=p>0&&cr>0?Math.ceil(l/(p*cr)):0;
+$('oPb').textContent=n?n+(n>1?' clientes':' cliente'):'sem carência';
+$('oHook').textContent=n?`Com ${n} ${n>1?'fechamentos':'fechamento'} você paga a licença dentro dos ${cr} meses de carência.`:'Defina carência e ticket para gerar o gancho.';
+document.querySelectorAll('#adp button').forEach(b=>b.classList.toggle('on',+b.dataset.v===ad))};
+document.querySelectorAll('#adp button').forEach(b=>b.addEventListener('click',()=>{ad=+b.dataset.v;calc()}));
+['cli','prc','rep','lic','car','min'].forEach(id=>$(id).addEventListener('input',calc));
+calc();
+document.addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea'))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</body>
+</html>
