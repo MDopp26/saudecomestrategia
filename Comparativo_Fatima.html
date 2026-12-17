@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Comparativo de planos de saúde · Família</title>
+<style>
+:root{
+  --bg:#0D1B40; --bg2:#13265a; --card:#16295f; --line:#2a3f7a;
+  --gold:#FFFFFF; --teal:#5ECFB8; --txt:#F4F6FB; --mut:#B8C2DC; --red:#ff8d8d;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:19px;line-height:1.5;padding-top:64px}
+button{font:inherit;color:inherit;cursor:pointer}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:20;background:#0a1633;border-bottom:1px solid var(--line);height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.topbar b{color:#fff;letter-spacing:.3px}
+.topbar a{color:var(--teal);text-decoration:none;font-weight:600}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px 60px}
+.hero{padding:34px 0 10px}
+.hero h1{margin:0 0 8px;font-size:2rem;line-height:1.2}
+.hero p{margin:0;color:var(--mut)}
+.hoje{margin-top:22px;background:var(--bg2);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:12px;padding:16px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hoje label{font-weight:600}
+.hoje input{font:inherit;font-size:1.25rem;font-weight:700;width:190px;padding:8px 12px;border-radius:8px;border:2px solid var(--line);background:#0a1633;color:var(--txt)}
+.hoje small{display:block;color:var(--mut);font-size:.8rem;width:100%}
+.tabs{display:flex;gap:6px;margin:28px 0 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{background:none;border:0;padding:14px 18px;font-size:1.05rem;font-weight:600;color:var(--mut);border-bottom:4px solid transparent;margin-bottom:-1px}
+.tab[aria-selected="true"]{color:var(--txt);border-bottom-color:var(--gold)}
+.tab[disabled]{opacity:.45;cursor:not-allowed}
+.tab:focus-visible,.opt:focus-visible,.seg button:focus-visible,.btn:focus-visible,.hoje input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.panel[hidden]{display:none}
+.step{margin:30px 0 12px;display:flex;align-items:center;gap:12px}
+.step .n{border:2px solid #fff;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;flex:none}.step .n::after{content:'';width:14px;height:14px;border-radius:50%;background:var(--teal)}
+.step h2{margin:0;font-size:1.3rem}
+.hint{color:var(--mut);margin:0 0 14px;font-size:.95rem}
+.seg{display:inline-flex;background:#0a1633;border:2px solid var(--line);border-radius:12px;padding:4px;gap:4px;margin-bottom:16px;flex-wrap:wrap}
+.seg button{background:none;border:0;padding:12px 20px;border-radius:9px;font-weight:700;color:var(--mut)}
+.seg button[aria-pressed="true"]{background:#fff;color:#0D1B40}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.opt{display:block;text-align:left;width:100%;background:var(--card);border:2px solid var(--line);border-left:7px solid var(--teal);border-radius:14px;padding:16px 18px;position:relative;transition:.15s}
+.opt:hover{transform:translateY(-2px);border-color:var(--gold)}
+.opt[aria-pressed="true"]{border-color:#fff;border-left-color:#fff;background:#1b3270;box-shadow:0 0 0 3px rgba(255,255,255,.22)}
+.opt .chk{position:absolute;top:12px;right:14px;width:26px;height:26px;border-radius:50%;border:2px solid var(--mut);display:grid;place-items:center;font-size:.9rem;color:transparent}
+.opt[aria-pressed="true"] .chk{background:#fff;border-color:#fff;color:#0D1B40;font-weight:800}
+.lbl{font-size:.78rem;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);margin:0}
+.nm{font-size:1.2rem;font-weight:700;margin:0 0 6px}
+.pr{font-size:1.7rem;font-weight:800;color:var(--teal);margin:6px 0 2px}
+.pr small{font-size:.85rem;color:var(--mut);font-weight:500}
+.tag{display:inline-block;font-size:.78rem;background:#0a1633;border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin:4px 6px 0 0;color:var(--mut)}
+.rede-btn{margin-top:12px;background:none;border:0;color:var(--gold);font-weight:700;text-decoration:underline;padding:4px 0;font-size:.95rem}
+.faixas{width:100%;border-collapse:collapse;margin-top:10px;font-size:.88rem;color:var(--mut)}
+.faixas td{padding:3px 0;border-bottom:1px solid var(--line)}
+.faixas td:last-child{text-align:right;color:var(--txt);font-weight:600}
+.result{position:sticky;bottom:0;margin-top:34px;background:linear-gradient(180deg,#14306e,#0f2250);border:2px solid var(--gold);border-radius:16px;padding:18px 22px;box-shadow:0 -8px 30px rgba(0,0,0,.35);z-index:5}
+.result h3{margin:0 0 4px;font-size:.95rem;color:var(--mut);font-weight:600}
+.result .tot{font-size:2.3rem;font-weight:800;color:var(--teal);line-height:1.1}
+.result .row{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-end;margin-top:6px}
+.result .eco{font-weight:800;font-size:1.25rem}
+.good{color:var(--teal)} .bad{color:var(--red)}
+.res-sub{color:var(--mut);font-size:.9rem;margin-top:6px}
+.note{background:var(--bg2);border:1px dashed var(--line);border-radius:12px;padding:14px 16px;color:var(--mut);font-size:.92rem;margin:18px 0}
+.note b{color:var(--txt)}
+.soon{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:30px;text-align:center;color:var(--mut)}
+footer{margin-top:50px;padding-top:20px;border-top:1px solid var(--line);color:var(--mut);font-size:.88rem}
+footer b{color:var(--txt)}
+.modal{position:fixed;inset:0;background:rgba(5,10,28,.78);display:none;align-items:center;justify-content:center;z-index:50;padding:18px}
+.modal.on{display:flex}
+.modal .box{background:var(--bg2);border:2px solid var(--gold);border-radius:16px;max-width:560px;width:100%;max-height:85vh;overflow:auto;padding:22px 24px;position:relative}
+.modal h4{margin:0 0 4px;font-size:1.3rem}
+.x{position:absolute;top:10px;right:12px;background:none;border:0;font-size:1.8rem;color:var(--mut);line-height:1}
+
+.modal ul{list-style:none;padding:0;margin:10px 0}
+.modal li{margin:0;padding:9px 0;border-bottom:1px solid var(--line)}
+.modal li b{display:block;font-size:1.05rem}
+.modal li span{display:block;color:var(--mut);font-size:.88rem}
+.modal h5{margin:18px 0 2px;font-size:1rem;color:var(--teal);letter-spacing:.3px}
+.modal details{margin-top:14px}.modal summary{cursor:pointer;font-weight:700;color:#fff;padding:8px 0}
+.modal .leg{color:var(--mut);font-size:.82rem;margin-top:14px}
+.faixas th{font-weight:600;text-align:left;color:var(--mut);padding:3px 0;font-size:.8rem;text-transform:uppercase;letter-spacing:.4px}
+@media(max-width:560px){.result{padding:10px 14px}.result .tot{font-size:1.7rem}.result .eco{font-size:1rem}.res-sub{display:none}body{font-size:18px}.hero h1{font-size:1.6rem}.result .tot{font-size:1.9rem}.tab{padding:12px 12px;font-size:1rem}}
+
+.cmp{margin-top:22px;width:100%;border-collapse:collapse;font-size:.95rem}.cmp th,.cmp td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}.cmp th{color:var(--mut);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.4px}.cmp td:not(:first-child),.cmp th:not(:first-child){text-align:right}.cmp td:last-child{font-weight:700}
+.cop{width:100%;border-collapse:collapse;margin-top:12px;font-size:.95rem}.cop th,.cop td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}.cop th{color:var(--mut);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.4px}.cop td:not(:first-child),.cop th:not(:first-child){text-align:right}.cop small{display:block;color:var(--mut);font-size:.78rem}
+.inp{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0}.inp label{display:block;font-size:.85rem;color:var(--mut)}.inp input{font:inherit;font-weight:700;width:100%;margin-top:4px;padding:8px 10px;border-radius:8px;border:2px solid var(--line);background:#0a1633;color:var(--txt)}.sim td.best{color:var(--teal);font-weight:800}
+.fx-note{color:var(--mut);font-size:.8rem;margin:6px 0 0}
+#segLin{margin-left:8px}
+.opt .lbl:first-of-type{padding-right:34px}
+@media(max-width:560px){#segLin{margin-left:0}.cop{font-size:.85rem}.cop th,.cop td{padding:8px 4px}.cmp{font-size:.78rem}.cmp th,.cmp td{padding:8px 3px}.cmp th{font-size:.68rem}}
+.prio{margin-top:10px;border-top:1px solid var(--line);padding-top:8px;font-size:.86rem}.prio div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.prio span:last-child{text-align:right;font-weight:600}.ok{color:var(--teal)}.mid{color:#FFD34D}.no{color:var(--red)}.iof{font-size:.8rem;color:var(--mut);margin:0}
+</style>
+</head>
+<body>
+
+<div class="topbar"><b>Comparativo de planos de saúde</b><a href="https://wa.me/5561983016973">WhatsApp · Matheus</a></div>
+
+<div class="wrap">
+  <section class="hero">
+    <h1>Plano da família: compare e escolha</h1>
+    <p>Plano empresarial (PME) para 3 pessoas. Escolha a modalidade e o plano; o total aparece na hora.</p>
+</section>
+
+  <section class="panel">
+    <div class="step"><span class="n"></span><h2>Escolha o plano</h2></div>
+    <p class="hint">Três pessoas no mesmo contrato: titular da empresa (44 a 48 anos), filha (24 a 28 anos) e neta (0 a 18 anos).</p>
+    <div class="seg" id="segMod"></div>
+    <div class="grid" id="grid"></div>
+
+
+    <div class="result" aria-live="polite">
+      <h3>Total da família (por mês)</h3>
+      <div class="row">
+        <div><div class="tot" id="tot">–</div></div>
+      </div>
+      <div class="res-sub" id="sub"></div>
+    </div>
+    <div class="note"><b>Importante:</b> com coparticipação, a mensalidade é menor, mas é cobrada uma parte a cada uso, sempre limitada a um valor máximo por item. Quem usa pouco o plano tende a economizar mais.<br><br>
+    <b>IOF:</b> nos planos Bradesco, SulAmérica e Porto incide IOF de 2,38% sobre a mensalidade. Os valores dos cards não incluem esse imposto.<br><br>
+    <b>Neta:</b> na Porto, a neta entra como agregada, mediante análise da operadora e documentos que comprovem o parentesco com a titular.<br><br>
+    A contratação depende da análise de elegibilidade da empresa e de aceitação pela operadora. Valores sujeitos a confirmação na data da contratação.</div>
+  </section>
+
+  <footer>
+    <p><b>Matheus Doro</b> · Corretor de planos de saúde · (61) 98301-6973 · comercial01@opencorretoradeseguros.com</p>
+  </footer>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box"><button class="x" id="mx" aria-label="Fechar">×</button>
+    <h4 id="mTitle"></h4><p class="lbl" id="mSub"></p><div id="mBody"></div></div>
+</div>
+
+<script>
+const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const parseBRL = s => { const n = parseFloat(String(s).replace(/[^\d,]/g,"").replace(",",".")); return isNaN(n)?0:n; };
+
+/* Rede (principais do DF) · colunas: amil-ouro, amil-prata, bradesco, sula, porto */
+const K=["ouro","prata","brad","sula","porto"];
+const CODE={"H":"Internação","H¹":"Internação¹","HA":"Internação adulto","M":"Maternidade","PS":"Pronto-socorro","PS¹":"Pronto-socorro¹","PSA":"Pronto-socorro adulto","PA":"Pronto atendimento"};
+const HOSP=[
+ ["Hospital Santa Helena","Asa Norte",["","","","H,M,PS",""]],
+ ["HOB Asa Norte","Asa Norte",["","","","","H¹"]],
+ ["Hospital Santa Lúcia Norte","Asa Norte",["H¹,M,PS¹","H¹,M,PS¹","H","","H,PS"]],
+ ["CBV","Asa Sul",["PA","","","",""]],
+ ["Hospital Alvorada","Asa Sul",["H¹,PS¹","H¹,PS¹","","",""]],
+ ["Hospital DF Star","Asa Sul",["","","","H¹",""]],
+ ["Hospital do Coração do Brasil","Asa Sul",["","","","H¹",""]],
+ ["Hospital Home","Asa Sul",["H¹,PA","","H,PS","",""]],
+ ["PAI","Asa Sul",["PA","PA","","",""]],
+ ["Hospital Santa Luzia","Asa Sul",["","","","H,M,PS",""]],
+ ["HOB Brasília","Asa Sul",["","","","","H¹"]],
+ ["Hospital Santa Lúcia Sul","Asa Sul",["H¹,M,PS¹","","H,PS","",""]],
+ ["Hospital Santa Lúcia Taguatinga",null,["PA","PA","H","","H¹"]],
+ ["Hospital Anchieta Ceilândia","Ceilândia",["H¹,M,PS¹","H¹,M,PS¹","H,M,PS","H,M,PS","H,M,PS"]],
+ ["Hospital São Mateus","Cruzeiro Velho",["H¹,PS¹","","","",""]],
+ ["Clínica Estância Resiliência","Planaltina",["","","H,PS","H¹",""]],
+ ["Hospital Santa Lúcia Gama","Gama",["H¹,M,PS¹","H¹,M,PS¹","H,M,PS","","H,M,PS"]],
+ ["Hospital Brasília","Lago Sul",["H¹,PS¹","H¹,PS¹","H","",""]],
+ ["Hospital Daher Lago Sul","Lago Sul",["H¹,PS¹","H¹,PS¹","","PS",""]],
+ ["Hospital e Maternidade Brasília","Sudoeste",["HA,M,PS¹","HA,M,PS¹","H,M","",""]],
+ ["Hospital de Olhos do Gama","Gama",["","","","H¹","H¹,PS¹"]],
+ ["Hospital Brasília Águas Claras","Águas Claras",["H¹,PS¹","H¹,PS¹","H,PS","","H,PS"]],
+ ["Clínica Santa Maria Auxiliadora","Taguatinga Norte",["","","","H,M,PS",""]],
+ ["Hospital Anchieta","Taguatinga Norte",["","","H,M","",""]],
+ ["ISOB","Taguatinga Norte",["HA,PSA","HA,PSA","","",""]],
+ ["HOB Taguatinga","Taguatinga Sul",["PA,PSA","PA,PSA","","H¹","H¹"]],
+ ["Hospital Santa Marta Taguatinga","Taguatinga Sul",["H¹,M,PS¹","","H,M,PS","H,M,PS","H,M,PS"]],
+ ["Santa Marta (pronto atendimento)","Taguatinga Sul",["PA","","","",""]],
+ ["Hospital Mantevida Taguatinga","Taguatinga Sul",["H¹","H¹","","",""]]
+];
+const L5=(o,p,b,s,t)=>[o,p,b,s,t];
+const LABS=[
+ ["Exame (DF)",L5(1,1,1,0,1)],["Sabin (DF)",L5(1,1,1,0,1)],["Base",L5(1,1,0,0,0)],["Biocentro",L5(1,1,0,0,0)],
+ ["Anchieta Diagnósticos",L5(1,1,0,0,0)],["Labortest",L5(1,1,0,0,0)],["Lab São Marcos",L5(1,1,0,0,0)],["Núcleos",L5(1,1,0,0,0)],
+ ["Imeb (DF)",L5(1,0,0,0,0)],["Lab Lib",L5(1,0,0,0,0)],["Medceu (DF)",L5(1,0,0,0,0)],["Perfil (DF)",L5(1,0,0,0,0)],
+ ["Micra (DF)",L5(1,0,1,0,0)],["Tatiana Medicina e Imagem",L5(1,0,1,0,0)],["L2 CDT (DF)",L5(0,0,1,0,0)],["Unilac",L5(0,0,1,0,0)]
+];
+const REDE={};
+K.forEach((k,i)=>{ REDE[k]={DF:HOSP.filter(h=>h[2][i]).map(h=>({n:h[0],l:h[1],t:h[2][i].split(",").map(c=>CODE[c]).join(", ")})),LAB:LABS.filter(l=>l[1][i]).map(l=>l[0])}; });
+
+/* Rede oficial da Porto (Prata Brasília Pro) */
+REDE.porto={DF:[
+ {n:"HOB Brasília",l:"Brasília",t:"Atendimento especializado"},
+ {n:"Hospital Águas Claras",l:"Águas Claras",t:"Internação, pronto-socorro e pronto-socorro pediátrico"},
+ {n:"Maternidade Brasília",l:"Brasília",t:"Maternidade e pronto-socorro ginecológico"},
+ {n:"Hospital Brasília",l:"Brasília",t:"Internação, pronto-socorro e pronto-socorro pediátrico"},
+ {n:"Hospital São Francisco",l:"Ceilândia",t:"Internação, maternidade, pronto-socorro, pronto-socorro pediátrico e ortopédico"},
+ {n:"Clínica Recanto",l:"Ceilândia",t:"Atendimento especializado"},
+ {n:"Hospital Santa Lúcia Gama (Maria Auxiliadora)",l:"Gama",t:"Internação, maternidade, pronto-socorro e pronto-socorro pediátrico"},
+ {n:"Hospital Santa Marta",l:"Taguatinga",t:"Internação, maternidade, pronto-socorro e pronto-socorro pediátrico"},
+ {n:"Hospital Santa Lúcia Norte (Prontonorte)",l:"Brasília",t:"Internação e pronto-socorro"},
+ {n:"Unidade Avançada Santa Lúcia Taguatinga",l:"Taguatinga",t:"Internação, pronto-socorro e pronto-socorro pediátrico"}
+],LAB:["Sabin","Exame"]};
+
+/* Porto P320 (nacional) · hospitais presentes em toda a linha nacional da Porto no DF */
+REDE.p320={DF:[
+ {n:"Hospital Santa Marta",l:"Taguatinga",t:"Internação, maternidade, pronto-socorro adulto e pediátrico"},
+ {n:"Hospital Santa Lúcia Gama (Maria Auxiliadora)",l:"Gama",t:"Internação, maternidade, pronto-socorro adulto e pediátrico"},
+ {n:"Hospital Santa Lúcia Norte (Prontonorte)",l:"Brasília",t:"Internação e pronto-socorro adulto"},
+ {n:"Hospital São Francisco",l:"Ceilândia",t:"Internação, maternidade, pronto-socorro adulto, pediátrico e ortopédico"},
+ {n:"Hospital Daher Lago Sul",l:"Lago Sul",t:"Internação, maternidade, pronto-socorro adulto, pediátrico e ortopédico"},
+ {n:"Hospital Alvorada",l:"Brasília",t:"Internação, pronto-socorro adulto e ortopédico"},
+ {n:"Hospital Águas Claras",l:"Águas Claras",t:"Internação, pronto-socorro adulto e pediátrico"},
+ {n:"Maternidade Brasília",l:"Brasília",t:"Maternidade e pronto-socorro ginecológico"},
+ {n:"Hospital Pacini",l:"Brasília",t:"Especializado em oftalmologia"},
+ {n:"Hospital de Olhos do Gama",l:"Gama",t:"Especializado em oftalmologia"},
+ {n:"Clínica Recanto",l:"Brasília",t:"Especializado em psiquiatria"},
+ {n:"Clínica Estância Resiliência",l:"Brasília",t:"Especializado em psiquiatria"}
+],LAB:["Exame","Exato","Santa Paula","Tatiana Medicina e Imagem","Digimed","Centro Radiológico de Brasília","Eco-Saúde (Sobradinho)"]};
+
+/* Prioridades da cliente */
+const PRIO={
+ brad:[["Santa Marta Taguatinga","Internação, maternidade e PS"],["Santa Lúcia Taguatinga","Internação"],["Clínica Otorrino Gama","Atende"]],
+ ouro:[["Santa Marta Taguatinga","Internação, maternidade e PS"],["Santa Lúcia Taguatinga","Pronto atendimento"],["Clínica Otorrino Gama","Atende consultas"]],
+ sula:[["Santa Marta Taguatinga","Internação, maternidade e PS"],["Clínica Otorrino Gama","Atende"]],
+ prata:[["Santa Lúcia Taguatinga","Pronto atendimento"],["Clínica Otorrino Gama","Atende consultas"]],
+ p320:[["Santa Marta Taguatinga","Internação, maternidade e PS"],["Clínica Otorrino Gama","Atende"]],
+ porto:[["Santa Marta Taguatinga","Internação, maternidade e PS"],["Santa Lúcia Taguatinga","Internação e PS"],["Clínica Otorrino Gama","Atende"]]
+};
+
+const FX=["44 a 48 anos · titular","24 a 28 anos · filha","0 a 18 anos · neta"];
+const PARCIAL_TXT="Sem coparticipação, exceto terapias";
+/* fx = [titular, filha, neta] · mod: "sem" ou "com" */
+const PLANOS=[
+ {id:"brad-sem",  pid:"brad",  mod:"sem", op:"Bradesco Saúde", nome:"Efetivo Plus",           rk:"brad",  iof:true,  fx:[1102.06,642.37,449.91], tags:["Enfermaria","Sem coparticipação","Reembolso específico 1x"]},
+ {id:"ouro-sem",  pid:"ouro",  mod:"sem", op:"Amil",           nome:"Ouro",                   rk:"ouro",  iof:false, fx:[1066.43,615.54,431.23], tags:["Enfermaria",PARCIAL_TXT,"Abrangência nacional","Com reembolso"]},
+ {id:"sula-sem",  pid:"sula",  mod:"sem", op:"SulAmérica",     nome:"Direto Nacional",        rk:"sula",  iof:true,  fx:[1035.76,628.89,405.74], tags:["Enfermaria","Sem coparticipação","Abrangência nacional","Odonto incluso"]},
+ {id:"prata-sem", pid:"prata", mod:"sem", op:"Amil",           nome:"Prata",                  rk:"prata", iof:false, fx:[955.88,551.73,386.53],  tags:["Enfermaria",PARCIAL_TXT,"Abrangência nacional","Sem reembolso"]},
+ {id:"porto-sem", pid:"porto", mod:"sem", op:"Porto Saúde",    nome:"Prata Brasília Pro",     rk:"porto", iof:true,  rec:true, fx:[864.05,564.65,385.97],  tags:["Enfermaria","Sem coparticipação","Abrangência regional","Odonto e seguro de vida inclusos"]},
+ {id:"brad-com",  pid:"brad",  mod:"com", op:"Bradesco Saúde", nome:"Efetivo Plus",           rk:"brad",  iof:true,  fx:[804.51,468.93,328.44], tags:["Enfermaria","Com coparticipação","Reembolso específico 1x"]},
+ {id:"sula-com",  pid:"sula",  mod:"com", op:"SulAmérica",     nome:"Direto Nacional",        rk:"sula",  iof:true,  fx:[725.03,440.22,284.02], tags:["Enfermaria","Coparticipação 30%","Abrangência nacional","Odonto incluso"]},
+ {id:"p320-com",  pid:"p320",  mod:"com", op:"Porto Saúde",    nome:"P320",                   rk:"p320",  iof:true,  fx:[659.74,431.14,294.71], tags:["Enfermaria","Coparticipação 30%","Abrangência nacional","Com reembolso","Odonto e seguro de vida inclusos"]},
+ {id:"ouro-com",  pid:"ouro",  mod:"com", op:"Amil",           nome:"Ouro",                   rk:"ouro",  iof:false, total:1584.92, tags:["Enfermaria","Coparticipação total","Abrangência nacional","Com reembolso"]},
+ {id:"prata-com", pid:"prata", mod:"com", op:"Amil",           nome:"Prata",                  rk:"prata", iof:false, total:1420.61, tags:["Enfermaria","Coparticipação total","Abrangência nacional","Sem reembolso"]},
+ {id:"porto-com", pid:"porto", mod:"com", op:"Porto Saúde",    nome:"Prata Brasília Pro",     rk:"porto", iof:true,  rec:true, fx:[639.39,417.84,285.62],  tags:["Enfermaria","Coparticipação 30%","Abrangência regional","Odonto e seguro de vida inclusos"]}
+];
+PLANOS.forEach(p=>p.preco=p.fx?Math.round((p.fx[0]+p.fx[1]+p.fx[2])*100)/100:p.total);
+
+/* Coparticipação: [percentual, teto] por serviço */
+const COP_ROWS=["Consulta","Pronto-socorro","Exames simples","Exames especiais","Terapias","Internação"];
+const COP_NA=[];
+const COP={
+ "brad-com":[[null,35.00],[null,90.00],[null,45.00],[null,120.00],[null,50.00],[null,250.00]],
+ "sula-com":[[30,36.61],[30,109.83],[30,61.02],[30,146.44],[30,61.02],[30,329.49]],
+ "p320-com":[[30,50.00],[30,152.54],[30,73.22],[30,183.06],[30,73.22],[30,390.49]],
+ "porto-com":[[30,36.61],[30,109.83],[30,61.02],[30,146.44],[30,61.02],[30,329.00]],
+ "ouro-com":[[30,30],[40,90],[30,25],[30,110],[40,60],[null,220]],
+ "prata-com":[[30,30],[40,90],[30,25],[30,110],[40,60],[null,220]],
+ "ouro-sem":[null,null,null,null,[40,60],null],
+ "prata-sem":[null,null,null,null,[40,60],null]
+};
+
+let mod="sem", pid="porto";
+const $ = id => document.getElementById(id);
+function ordered(m){ return PLANOS.filter(p=>p.mod===m).sort((a,b)=>b.preco-a.preco); }
+function selPlano(){ return PLANOS.find(p=>p.pid===pid && p.mod===mod); }
+function faixasHTML(vals){
+  if(!vals) return `<p class="fx-note" style="color:var(--mut);font-size:.82rem;margin:10px 0 0">Valor total para as três pessoas, conforme cotação da operadora.</p>`;
+  return `<table class="faixas"><tr><th colspan="2">Valor por pessoa</th></tr>${FX.map((f,i)=>`<tr><td>${f}</td><td>${brl(vals[i])}</td></tr>`).join("")}</table>`;
+}
+function prioHTML(k){ return `<div class="prio">${PRIO[k].map(r=>`<div><span>${r[0]}</span><span class="ok">${r[1]}</span></div>`).join("")}</div>`; }
+function li(r){ return `<li><b>${r.n}</b><span>${[r.l,r.t].filter(Boolean).join(" · ")}</span></li>`; }
+function openModal(title, sub, key){
+  const d=REDE[key];
+  $("mTitle").textContent=title; $("mSub").textContent=sub;
+  let h=`<h5>Hospitais e unidades · Distrito Federal (${d.DF.length})</h5><ul>${d.DF.map(li).join("")}</ul>`;
+  if(d.LAB.length) h+=`<h5>Laboratórios (${d.LAB.length})</h5><ul>${d.LAB.map(n=>`<li><b>${n}</b></li>`).join("")}</ul>`;
+  h+=`<p class="leg">¹ Atendimento com especialidade ou público diferenciado: verifique com a operadora.</p>`;
+  $("mBody").innerHTML=h;
+  $("modal").classList.add("on"); $("mx").focus();
+}
+function openCop(p){
+  const rows=COP[p.id];
+  $("mTitle").textContent=`${p.op} ${p.nome}`; $("mSub").textContent="Quanto você paga em cada uso";
+  const cell=(c,i)=>c?(c[0]?`${c[0]}% do valor, até ${brl(c[1])}`:`Até ${brl(c[1])} ${i===5?"por internação":i===4?"por sessão":"por uso"}`):"Isento";
+  let h=`<ul>${COP_ROWS.map((r,i)=>`<li><b>${r}</b><span>${cell(rows[i],i)}</span></li>`).join("")}</ul>`;
+  h+= p.mod==="com"
+    ? `<p class="leg">Você paga uma parte do valor de cada uso, mas nunca mais que o limite do item. Exemplo: com 30% e limite de R$ 36,61, uma consulta de R$ 100 custa R$ 30 para você. Uma consulta de R$ 200 daria R$ 60, mas você paga no máximo R$ 36,61. O restante fica com a operadora.</p>`
+    : `<p class="leg">Neste plano, só as terapias têm coparticipação. Consultas, exames, pronto-socorro e internação ficam isentos.</p>`;
+  h+=`<p class="leg">Não há coparticipação em quimioterapia, radioterapia e hemodiálise.</p>`;
+  $("mBody").innerHTML=h;
+  $("modal").classList.add("on"); $("mx").focus();
+}
+function closeModal(){ $("modal").classList.remove("on"); }
+$("mx").onclick = closeModal;
+$("modal").onclick = e => { if(e.target.id==="modal") closeModal(); };
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeModal(); });
+const sg=(el,items,cur,fn)=>{ el.innerHTML=""; items.forEach(([k,l])=>{ const b=document.createElement("button"); b.type="button"; b.textContent=l; b.setAttribute("aria-pressed",String(k===cur)); b.onclick=()=>fn(k); el.appendChild(b); }); };
+
+function render(){
+  sg($("segMod"),[["sem","Sem coparticipação"],["com","Com coparticipação"]],mod,k=>{mod=k;render();});
+  const vis=ordered(mod);
+  if(!vis.some(p=>p.pid===pid)){ pid=(vis.find(p=>p.rec)||vis[0]).pid; }
+  $("grid").innerHTML="";
+  vis.forEach(p=>{
+    const b=document.createElement("button");
+    b.type="button"; b.className="opt"; b.setAttribute("aria-pressed", String(p.pid===pid));
+    b.innerHTML=`<span class="chk">✓</span>
+      <p class="nm" style="padding-right:34px">${p.rec?"<span style=\"color:#FFD34D\" aria-label=\"Recomendado\">★</span> ":""}${p.op}: ${p.nome}</p>
+      <div class="pr">${brl(p.preco)} <small>/ mês, os três</small></div>
+      ${p.iof?`<p class="iof">+ IOF de 2,38%</p>`:""}
+      ${p.rec?`<span class="tag" style="border-color:#FFD34D;color:#FFD34D">★ Recomendado</span>`:""}${p.tags.map(t=>`<span class="tag">${t}</span>`).join("")}
+      ${faixasHTML(p.fx)}${prioHTML(p.pid)}`;
+    const r=document.createElement("span"); r.className="rede-btn"; r.setAttribute("role","button"); r.tabIndex=0; r.textContent="Ver hospitais";
+    const open=e=>{e.stopPropagation();e.preventDefault();openModal(`${p.op} ${p.nome}`,"Principais hospitais e laboratórios no DF",p.rk);};
+    r.addEventListener("click",open);
+    r.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")open(e);});
+    b.appendChild(r);
+    if(COP[p.id]){
+      const c=document.createElement("span"); c.className="rede-btn"; c.setAttribute("role","button"); c.tabIndex=0; c.textContent="Ver coparticipação"; c.style.marginLeft="18px";
+      const oc=e=>{e.stopPropagation();e.preventDefault();openCop(p);};
+      c.addEventListener("click",oc); c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")oc(e);});
+      b.appendChild(c);
+    }
+    b.onclick=e=>{ if(e.target.closest(".rede-btn")) return; pid=p.pid; render(); };
+    $("grid").appendChild(b);
+  });
+  const p=selPlano();
+  $("tot").textContent=brl(p.preco);
+  $("sub").textContent=p.fx?`${p.op} ${p.nome}: ${p.fx.map(brl).join(" + ")}${p.iof?" + IOF":""}.`:`${p.op} ${p.nome}: valor total da cotação para as três pessoas.`;
+
+
+}
+render();
+</script>
+</body>
+</html>
